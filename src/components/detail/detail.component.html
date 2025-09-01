@@ -1,0 +1,86 @@
+
+@if(isLoading()) {
+    <div class="flex justify-center items-center h-screen"><div class="spinner"></div></div>
+} @else {
+    @if(media(); as mediaData) {
+        <div class="detail-page-wrapper">
+            <div class="detail-backdrop" [style.background-image]="'url(https://image.tmdb.org/t/p/original' + mediaData.backdrop_path + ')'"></div>
+            <div class="detail-content container mx-auto px-4 sm:px-8 py-8 md:py-12">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    <div class="md:col-span-3">
+                        <img [src]="'https://image.tmdb.org/t/p/w500' + mediaData.poster_path" [alt]="mediaData.title || mediaData.name" class="detail-poster w-full rounded-lg">
+                    </div>
+                    <div class="md:col-span-9 flex flex-col justify-center text-white">
+                        <div class="flex items-center gap-4 mb-2">
+                            <h1 class="text-3xl lg:text-5xl font-black">{{ mediaData.title || mediaData.name }}</h1>
+                             @if(mediaData.vote_average) {
+                                <span class="font-bold text-lg bg-amber-400 text-black px-2 py-0.5 rounded">{{ mediaData.vote_average.toFixed(1) }}</span>
+                            }
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4 text-gray-300 text-sm">
+                            <span>{{ (mediaData.release_date || mediaData.first_air_date || '').substring(0, 4) }}</span>
+                            <span>•</span>
+                             @if(mediaData.genres) {
+                                <span>{{ mediaData.genres.map(g => g.name).join(', ') }}</span>
+                            }
+                        </div>
+                        <p class="text-gray-300 max-w-3xl mb-6">{{ mediaData.overview || 'Sinopse não disponível.' }}</p>
+                    </div>
+                </div>
+
+                @if (mediaType() === 'series') {
+                    <div class="mt-10">
+                        @if(mediaData.seasons) {
+                             <div id="seasons-tabs" class="flex flex-wrap gap-2 mb-4">
+                                @for(season of mediaData.seasons.filter(s => s.season_number > 0 && s.episode_count > 0); track season.id) {
+                                    <div class="season-tab" 
+                                         [class.active]="selectedSeason()?.id === season.id"
+                                         (click)="selectSeason(season)">{{ season.name }}</div>
+                                }
+                            </div>
+                        }
+                        <div class="grid grid-cols-12 gap-6">
+                             <div id="episodes-list" class="col-span-12 md:col-span-4 lg:col-span-3">
+                                @if (seasonDetails(); as details) {
+                                    @for(episode of details.episodes; track episode.id) {
+                                        <div class="episode-item" 
+                                             [class.active]="selectedEpisode()?.id === episode.id"
+                                             (click)="selectEpisode(episode)">
+                                            Episódio {{ episode.episode_number }} - {{ episode.name || 'Sem título' }}
+                                        </div>
+                                    }
+                                } @else {
+                                    <div class="spinner mx-auto mt-8"></div>
+                                }
+                            </div>
+                            <div id="player-and-title" class="col-span-12 md:col-span-8 lg:col-span-9">
+                                <div class="player-container">
+                                    <div class="server-buttons">
+                                        <button class="server-btn" [class.active]="activeServer() === 1" (click)="selectServer(1)">SERVIDOR 1</button>
+                                        <button class="server-btn" [class.active]="activeServer() === 2" (click)="selectServer(2)">SERVIDOR 2</button>
+                                    </div>
+                                    <div class="aspect-video bg-black rounded-lg overflow-hidden">
+                                        <iframe [src]="playerUrl()" allowfullscreen class="w-full h-full" frameborder="0"></iframe>
+                                    </div>
+                                    <h3 id="episode-title" class="text-xl font-bold mt-3">{{ episodeTitle() }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                } @else {
+                    <div class="mt-10">
+                         <div class="player-container max-w-4xl mx-auto">
+                            <div class="server-buttons">
+                                <button class="server-btn" [class.active]="activeServer() === 1" (click)="selectServer(1)">SERVIDOR 1</button>
+                                <button class="server-btn" [class.active]="activeServer() === 2" (click)="selectServer(2)">SERVIDOR 2</button>
+                            </div>
+                            <div class="aspect-video bg-black rounded-lg overflow-hidden">
+                                <iframe [src]="playerUrl()" allowfullscreen class="w-full h-full" frameborder="0"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}

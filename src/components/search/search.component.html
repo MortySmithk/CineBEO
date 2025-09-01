@@ -1,0 +1,33 @@
+
+<div class="tv-search-layout p-4 lg:p-8">
+    <div class="tv-search-keyboard-panel">
+        <div class="tv-search-input-wrapper">
+            <input type="text" id="tv-search-input" placeholder="Pesquise filmes, séries..." [value]="searchTerm()" readonly>
+        </div>
+        <div class="tv-search-keyboard">
+            @for(key of keys; track key) {
+                <button class="tv-keyboard-btn" (click)="handleKeyPress(key)">{{ key }}</button>
+            }
+            <button class="tv-keyboard-btn action-btn" (click)="handleKeyPress('backspace')"><i data-lucide="delete"></i></button>
+            <button class="tv-keyboard-btn action-btn" (click)="handleKeyPress('space')">ESPAÇO</button>
+            <button class="tv-keyboard-btn action-btn" (click)="handleKeyPress('clear')">LIMPAR</button>
+        </div>
+        <button id="tv-search-confirm-btn" class="tv-keyboard-btn" (click)="performSearch()">Buscar</button>
+    </div>
+    <div class="tv-search-results-panel">
+        <h2 id="tv-search-results-title" class="text-2xl font-bold text-white mb-6">{{ resultsTitle() }}</h2>
+        @if (isLoading()) {
+            <div class="flex justify-center items-center h-64"><div class="spinner"></div></div>
+        } @else {
+            <div class="tv-results-grid">
+                @if (results().length > 0) {
+                     @for(item of results(); track item.id) {
+                        <app-media-card [item]="item"></app-media-card>
+                    }
+                } @else {
+                    <p class="text-gray-400 col-span-full">Nenhum item encontrado.</p>
+                }
+            </div>
+        }
+    </div>
+</div>

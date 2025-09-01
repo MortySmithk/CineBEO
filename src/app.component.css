@@ -1,0 +1,34 @@
+
+.tv-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    color: var(--color-text-dim);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.tv-nav-link:hover,
+.tv-nav-link.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-dark);
+}
+
+.tv-nav-link.active i {
+    stroke-width: 2.5px;
+}
+
+.nav-link-mobile {
+    @apply flex flex-col items-center justify-center w-full text-gray-400 p-1 transition-colors;
+}
+
+.nav-link-mobile.active,
+.nav-link-mobile:hover {
+    @apply text-yellow-400;
+}
+
+.genre-link {
+    @apply block w-full text-left px-4 py-2 text-sm text-gray-300 rounded hover:bg-surface-light hover:text-white;
+}

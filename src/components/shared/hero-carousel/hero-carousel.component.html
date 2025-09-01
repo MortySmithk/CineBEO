@@ -1,0 +1,30 @@
+
+@if(items().length > 0) {
+<section class="hero-carousel-section">
+    <div class="swiper h-full">
+        <div class="swiper-wrapper">
+             @for(item of items(); track item.id) {
+                <div class="swiper-slide">
+                    <img [src]="item.background" class="hero-slide-background" [alt]="'Background for ' + item.title">
+                    <div class="hero-slide-overlay">
+                        <div class="container mx-auto px-6 md:px-8 py-12 relative z-10">
+                            <div class="max-w-2xl text-white">
+                                <h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight">{{ item.title }}</h1>
+                                <p class="text-gray-300 mb-8 line-clamp-3 md:text-lg">{{ item.synopsis }}</p>
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <a [routerLink]="['/media', item.type, item.id]" class="bg-yellow-500 text-black font-bold py-3 px-6 rounded-lg flex items-center gap-2 text-base w-max hover:bg-yellow-600 transition-colors">
+                                        <i data-lucide="play" class="w-5 h-5"></i> Assistir Agora
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+}

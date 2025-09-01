@@ -1,0 +1,99 @@
+
+.detail-page-wrapper {
+    position: relative;
+    min-height: 100vh;
+}
+.detail-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px) brightness(0.3);
+    z-index: -1;
+}
+.detail-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--color-background) 20%, rgba(5,5,5,0.7) 100%);
+}
+.detail-content {
+    position: relative;
+    z-index: 1;
+}
+.detail-poster {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.server-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.server-btn {
+    background-color: var(--color-surface-light);
+    color: var(--color-text-dim);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.server-btn:hover {
+    background-color: #333;
+    color: var(--color-text-light);
+}
+.server-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-dark);
+    border-color: var(--color-primary);
+}
+.season-tab {
+    background-color: rgba(30,30,30,0.7);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid var(--color-border);
+}
+.season-tab:hover {
+    background-color: var(--color-primary-hover);
+    color: var(--color-text-dark);
+}
+.season-tab.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-dark);
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+}
+#episodes-list {
+    background-color: rgba(10,10,10,0.5);
+    border-radius: 0.5rem;
+    max-height: 448px;
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+#episodes-list::-webkit-scrollbar { width: 4px; }
+#episodes-list::-webkit-scrollbar-track { background: transparent; }
+#episodes-list::-webkit-scrollbar-thumb { background: #555; border-radius: 10px; }
+
+.episode-item {
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    color: var(--color-text-dim);
+}
+.episode-item:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: var(--color-text-light);
+}
+.episode-item.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-dark);
+    font-weight: 700;
+}

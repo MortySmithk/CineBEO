@@ -1,0 +1,15 @@
+
+@if(isLoading()) {
+  <div class="flex justify-center items-center h-screen">
+    <div class="spinner"></div>
+  </div>
+} @else {
+  <app-hero-carousel [items]="heroItems()"></app-hero-carousel>
+  <div class="mt-8">
+    @if (continueWatchingItems().length > 0) {
+      <app-media-carousel [items]="continueWatchingItems()" title="Continuar Assistindo"></app-media-carousel>
+    }
+    <app-media-carousel [items]="popularMovies()" title="Filmes Populares" viewMoreLink="/filmes"></app-media-carousel>
+    <app-media-carousel [items]="popularSeries()" title="Séries Populares" viewMoreLink="/series"></app-media-carousel>
+  </div>
+}

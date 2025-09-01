@@ -1,0 +1,16 @@
+
+@if(item(); as itemData) {
+    <a [routerLink]="['/media', itemData.type, itemData.id, ...(itemData.resumeLink ? itemData.resumeLink.split('/').filter(Boolean) : [])]" class="group block">
+        <div class="media-card">
+            <img loading="lazy" [src]="itemData.poster" [alt]="itemData.title" class="media-card-poster">
+            <img src="https://i.ibb.co/PGJ87dN5/cineveo-logo-r.png" alt="CineVEO Logo" class="media-card-logo">
+            <div class="media-card-overlay">
+                <div class="modern-play-button">
+                    <i data-lucide="play" class="w-7 h-7 ml-1"></i>
+                </div>
+            </div>
+        </div>
+        <h3 class="font-semibold text-white/90 truncate mt-2 text-sm group-hover:text-yellow-400">{{ itemData.title }}</h3>
+        <p class="text-xs text-gray-400">{{ itemData.year }}</p>
+    </a>
+}

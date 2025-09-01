@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVEO - Assista a Séries de TV e Filmes Online Grátis</title>
+  <link rel="icon" type="image/png" href="https://i.ibb.co/5X8G9Kn1/cineveo-logo-r.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --color-background: #050505;
+      --color-surface: #111111;
+      --color-surface-light: #1A1A1A;
+      --color-primary: #FBBF24;
+      --color-primary-hover: #F59E0B;
+      --color-text-light: #E5E7EB;
+      --color-text-dim: #9CA3AF;
+      --color-text-dark: #111827;
+      --color-border: rgba(255, 255, 255, 0.1);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-background);
+      color: var(--color-text-light);
+    }
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-left-color: var(--color-primary);
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @media (min-width: 1024px) {
+        .tv-main-content {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+        }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "rxjs": "https://aistudiocdn.com/rxjs@^7.8.2?conditions=es2015",
+    "rxjs/operators": "https://aistudiocdn.com/rxjs@^7.8.2/operators?conditions=es2015",
+    "rxjs/ajax": "https://aistudiocdn.com/rxjs@^7.8.2/ajax?conditions=es2015",
+    "rxjs/webSocket": "https://aistudiocdn.com/rxjs@^7.8.2/webSocket?conditions=es2015",
+    "rxjs/testing": "https://aistudiocdn.com/rxjs@^7.8.2/testing?conditions=es2015",
+    "rxjs/fetch": "https://aistudiocdn.com/rxjs@^7.8.2/fetch?conditions=es2015",
+    "@angular/compiler": "https://next.esm.sh/@angular/compiler@^20.1.6-0?external=rxjs",
+    "@angular/platform-browser": "https://next.esm.sh/@angular/platform-browser@^20.1.6-0?external=rxjs",
+    "@angular/router": "https://next.esm.sh/@angular/router@^20.1.6-0?external=rxjs",
+    "@angular/common/http": "https://next.esm.sh/@angular/common@^20.1.6-0/http?external=rxjs",
+    "@angular/core": "https://next.esm.sh/@angular/core@^20.1.6-0?external=rxjs",
+    "@angular/common": "https://next.esm.sh/@angular/common@^20.1.6-0?external=rxjs",
+    "lucide": "https://next.esm.sh/lucide@^0.542.0?external=rxjs",
+    "swiper/modules": "https://next.esm.sh/swiper@^11.2.10/modules?external=rxjs",
+    "swiper": "https://next.esm.sh/swiper@^11.2.10?external=rxjs"
+  }
+}
+</script>
+</head>
+<body class="bg-background text-text-light font-['Inter']">
+  <app-root></app-root>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "CineVEO",
+  "description": "An elegant web application for browsing and discovering movies and TV series, featuring dual-server streaming options and a 'Continue Watching' feature. Built with Angular and Tailwind CSS.",
+  "requestFramePermissions": []
+}

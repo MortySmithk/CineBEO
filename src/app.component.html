@@ -1,0 +1,54 @@
+
+<div class="tv-layout">
+    <!-- TV Sidebar (Desktop) -->
+    <aside class="hidden lg:flex flex-col w-[240px] bg-black h-screen fixed top-0 left-0 p-6 border-r border-white/10">
+        <a routerLink="/" class="px-4 pb-8 text-center">
+            <img src="https://i.ibb.co/s91tyczd/Gemini-Generated-Image-ejjiocejjiocejji-1.png" alt="Logo CineVEO" class="w-full max-w-[170px] h-auto object-contain mx-auto">
+        </a>
+        <nav class="flex flex-col gap-2">
+            <a routerLink="/" [class.active]="isRouteActive('/')" class="tv-nav-link"><i data-lucide="home"></i> <span>Início</span></a>
+            <a routerLink="/pesquisar" [class.active]="isRouteActive('/pesquisar')" class="tv-nav-link"><i data-lucide="search"></i> <span>Pesquisar</span></a>
+            <a routerLink="/filmes" [class.active]="isRouteActive('/filmes')" class="tv-nav-link"><i data-lucide="film"></i> <span>Filmes</span></a>
+            <a routerLink="/series" [class.active]="isRouteActive('/series')" class="tv-nav-link"><i data-lucide="tv"></i> <span>Séries</span></a>
+            <a routerLink="/animacoes" [class.active]="isRouteActive('/animacoes')" class="tv-nav-link"><i data-lucide="smile"></i> <span>Animações</span></a>
+            <a routerLink="/novelas" [class.active]="isRouteActive('/novelas')" class="tv-nav-link"><i data-lucide="drama"></i> <span>Novelas</span></a>
+             <div class="relative">
+                <button (click)="toggleGenres()" class="tv-nav-link w-full"><i data-lucide="grid"></i> <span>Gêneros</span></button>
+                @if(showGenreDropdown()) {
+                    <div class="absolute top-full left-0 mt-2 bg-surface border border-border rounded-lg p-2 z-50 max-h-60 overflow-y-auto w-full">
+                         @for (genre of genres(); track genre.id) {
+                            <a [routerLink]="['/genre', genre.id, genre.name.toLowerCase().replace(/ /g, '-')] | slice:0" (click)="showGenreDropdown.set(false)" class="genre-link">{{ genre.name }}</a>
+                         }
+                    </div>
+                }
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="tv-main-content">
+        <main id="main-content" class="min-h-screen pb-24 lg:pb-0"> 
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-black/80 backdrop-blur-md border-t border-white/10 flex justify-around items-center py-2 z-40">
+        <a routerLink="/" [class.active]="isRouteActive('/')" class="nav-link-mobile">
+            <i data-lucide="home" class="w-6 h-6 mb-1"></i>
+            <span class="text-xs font-semibold">Início</span>
+        </a>
+        <a routerLink="/filmes" [class.active]="isRouteActive('/filmes')" class="nav-link-mobile">
+            <i data-lucide="film" class="w-6 h-6 mb-1"></i>
+            <span class="text-xs font-semibold">Filmes</span>
+        </a>
+        <a routerLink="/series" [class.active]="isRouteActive('/series')" class="nav-link-mobile">
+            <i data-lucide="tv" class="w-6 h-6 mb-1"></i>
+            <span class="text-xs font-semibold">Séries</span>
+        </a>
+        <a routerLink="/pesquisar" [class.active]="isRouteActive('/pesquisar')" class="nav-link-mobile">
+            <i data-lucide="search" class="w-6 h-6 mb-1"></i>
+            <span class="text-xs font-semibold">Buscar</span>
+        </a>
+    </nav>
+</div>
